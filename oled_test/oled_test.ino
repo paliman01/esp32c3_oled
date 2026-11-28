@@ -10,7 +10,7 @@
 #include <U8g2lib.h>
 
 #define LED_PIN 8    // 板載 LED，低電位點亮
-#define BOOT_PIN 9   // BOOT 按鈕，按下 = LOW
+#define BTN_PIN 9   // BOOT 按鈕，按下 = LOW
 
 struct PinPair { uint8_t sda, scl; };
 // 依可能性排序：此類板常見 SDA=5/SCL=6，其次是圖上標示的 SDA=8/SCL=9
@@ -57,7 +57,7 @@ void setup() {
   u8g2->setI2CAddress(foundAddr << 1);
   u8g2->begin();
   u8g2->setContrast(255);
-  pinMode(BOOT_PIN, INPUT_PULLUP);
+  pinMode(BTN_PIN, INPUT_PULLUP);
 }
 
 void loop() {
@@ -69,7 +69,7 @@ void loop() {
     return;
   }
 
-  bool btn = digitalRead(BOOT_PIN);
+  bool btn = digitalRead(BTN_PIN);
   if (lastBtn && !btn) {
     inverted = !inverted;
     Serial.printf("BOOT 按下，反白=%d\n", inverted);
